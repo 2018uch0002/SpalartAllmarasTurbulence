@@ -1,0 +1,6 @@
+Applications:
+    spalart_allmaras_turbulence:
+        app_types:
+            - SpalartAllmarasTurbulenceApp
+        content_directory: ${ROOT_DIR}/doc/content
+        log_default: WARNING
