@@ -14,6 +14,8 @@ else
   MOOSE_DIR        ?= $(shell dirname `pwd`)/moose
 endif
 
+ADDITIONAL_CPPFLAGS += -Wall -Wextra -DMOOSE_GLOBAL_AD_INDEXING
+
 # framework
 FRAMEWORK_DIR      := $(MOOSE_DIR)/framework
 include $(FRAMEWORK_DIR)/build.mk
@@ -37,7 +39,7 @@ GEOCHEMISTRY                := no
 HEAT_TRANSFER               := no
 LEVEL_SET                   := no
 MISC                        := no
-NAVIER_STOKES               := no
+NAVIER_STOKES               := yes
 OPTIMIZATION                := no
 PERIDYNAMICS                := no
 PHASE_FIELD                 := no
@@ -59,6 +61,9 @@ APPLICATION_DIR    := $(CURDIR)
 APPLICATION_NAME   := spalart_allmaras_turbulence
 BUILD_EXEC         := yes
 GEN_REVISION       := no
+
+APPLICATION_DEPENDENCIES := navier_stokes
+
 include            $(FRAMEWORK_DIR)/app.mk
 
 ###############################################################################
